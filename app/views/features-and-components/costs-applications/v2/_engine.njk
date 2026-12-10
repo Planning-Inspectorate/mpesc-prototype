@@ -294,18 +294,19 @@
             {
               key: 'decisionMakerType',
               type: 'radios',
-              options: ['Inspector', 'Costs Branch', 'Secretary of State']
-            }
-          ]
-        },
-        inspectorName: {
-          title: 'Which inspector is making the decision?',
-          inputs: [
-            {
-              key: 'inspectorName',
-              type: 'radios',
-              options: INSPECTORS,
-              required: 'Select an inspector'
+              options: ['Inspector', 'Costs Branch', 'Secretary of State'],
+              conditional: {
+                Inspector: [
+                  {
+                    key: 'inspectorName',
+                    type: 'radios',
+                    label: 'Which inspector is making the decision?',
+                    legendClass: 'govuk-!-font-weight-regular',
+                    options: INSPECTORS,
+                    required: 'Select an inspector'
+                  }
+                ]
+              }
             }
           ]
         },
@@ -449,9 +450,9 @@
             ? ' govuk-form-group--error'
             : '';
         var label = inp.label || title;
-        var legendCls = isOnly
+        var legendCls = inp.legendClass || (isOnly
           ? 'govuk-fieldset__legend--l'
-          : 'govuk-fieldset__legend--s';
+          : 'govuk-fieldset__legend--s');
         var legendInner = isOnly
           ? '<h1 class="govuk-fieldset__heading">' + esc(label) + '</h1>'
           : esc(label);
@@ -848,8 +849,8 @@
             a.decisionMakerType
             ? a.decisionMakerType + ' decision'
             : ''), 'decisionMakerType')];
-          if (a.decisionMakerType === 'Inspector' || a.reportAuthor || a.decisionAuthor) 
-            dm.push(row(a, 'Inspector name', 'inspectorName', esc(a.inspectorName), 'inspectorName'));
+          if (a.decisionMakerType === 'Inspector')
+            dm.push(row(a, 'Inspector name', 'inspectorName', esc(a.inspectorName), 'decisionMakerType'));
           dm.push(row(a, 'Outcome type', 'outcomeType', esc(a.outcomeType), 'outcomeType'));
           h += section('Decision maker', dm);
           if (hasReport(a)) {
@@ -1121,6 +1122,8 @@
         if (page === 'edit') {
           var id = qs('id'),
             p = qs('page');
+          if (p === 'inspectorName')
+            p = 'decisionMakerType';
           if (!PAGES[p] || !find(id)) {
             location.href = BASE + 'case';
             return;
