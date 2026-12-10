@@ -845,13 +845,13 @@
             row(a, 'Date final comments received', 'finalCommentsReceived', fmt(a.finalCommentsReceived), 'finalCommentsReceived'),
             row(a, 'Date final comments shared', 'finalCommentsShared', fmt(a.finalCommentsShared), 'finalCommentsShared')
           ]);
-          var dm = [row(a, 'Decision type', 'decisionMakerType', esc(
-            a.decisionMakerType
-            ? a.decisionMakerType + ' decision'
-            : ''), 'decisionMakerType')];
-          if (a.decisionMakerType === 'Inspector')
-            dm.push(row(a, 'Inspector name', 'inspectorName', esc(a.inspectorName), 'decisionMakerType'));
-          dm.push(row(a, 'Outcome type', 'outcomeType', esc(a.outcomeType), 'outcomeType'));
+          var decisionMaker = a.decisionMakerType === 'Inspector'
+            ? 'Inspector' + (a.inspectorName ? ': ' + a.inspectorName : '')
+            : (a.decisionMakerType ? a.decisionMakerType + ' decision' : '');
+          var dm = [
+            row(a, 'Decision type', 'decisionMakerType', esc(decisionMaker), 'decisionMakerType'),
+            row(a, 'Outcome type', 'outcomeType', esc(a.outcomeType), 'outcomeType')
+          ];
           h += section('Decision maker', dm);
           if (hasReport(a)) {
             h += section('Report', [
